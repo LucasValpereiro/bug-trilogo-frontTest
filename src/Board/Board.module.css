@@ -1,0 +1,94 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px 40px;
+  max-width: 100%;
+  margin: 0;
+  background-color: #f5f5f5; 
+  min-height: calc(100vh - 80px); 
+}
+
+.column {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.columnHeader {
+  padding: 12px 16px;
+  color: white;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerAberto {
+  background-color: #FFB4B4;
+}
+
+.headerExecutado {
+  background-color: #FFD19C;
+}
+
+.headerVistoriado {
+  background-color: #C8E6C9;
+}
+
+.headerArquivado {
+  background-color: #BDBDBD;
+}
+
+.columnTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.columnContent {
+  padding: 16px;
+  min-height: 500px;
+  max-height: 600px;
+  flex: 1;
+  transition: background-color 0.2s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #ffffff; 
+}
+
+.columnContent::-webkit-scrollbar {
+  width: 8px;
+}
+
+.columnContent::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.columnContent::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.columnContent::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.columnOver {
+  background-color: #e8e8e8;
+}
+
+@media (max-width: 1200px) {
+  .board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
