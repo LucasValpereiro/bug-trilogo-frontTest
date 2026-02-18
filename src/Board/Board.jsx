@@ -45,7 +45,7 @@ function Column({ title, status, tickets, onEditTicket, headerClass }) {
 export function Board({ onEditTicket }) {
   const tickets = useSelector((state) => state.tickets.tickets);
 
-  const ticketAberto = tickets.filter((ticket) => ticket.status === "Aberto");
+  const ticketAberto = tickets.filter((ticket) => ticket.status === "Aberto"); // Estava "aberto" minúsculo e estava causando interferência que excluía o ticket quando arrastado para coluna aberto;
   const ticketExecutado = tickets.filter((ticket) => ticket.status === "Executado");
   const ticketVistoriado = tickets.filter((ticket) => ticket.status === "Vistoriado");
   const ticketArquivado = tickets.filter((ticket) => ticket.status === "Arquivado");

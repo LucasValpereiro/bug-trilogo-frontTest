@@ -27,7 +27,7 @@ export function TicketForm({ onClose, ticketToEdit }) {
   useEffect(() => {
     if (ticketToEdit) {
       form.setFieldsValue({
-        description: ticketToEdit.description, /* aqui estava ticketToEdit.type bug 7 */
+        description: ticketToEdit.description, /* aqui estava ticketToEdit.type; como estava puxando pelo tipo, vinha a informação errada na hora de editar o ticket bug 7 */
         responsible: ticketToEdit.responsible,
         type: ticketToEdit.type,
       }); 
@@ -39,7 +39,7 @@ export function TicketForm({ onClose, ticketToEdit }) {
   const handleSubmit = (values) => {
     if (ticketToEdit) {
       dispatch(editTicket({
-        id: ticketToEdit.id, // faltando puxar ticketToEdit.id, da forma que estava não puxava o id certo para editar realmente o ticket bug 4;
+        id: ticketToEdit.id, // faltando puxar ticketToEdit.id(faltando o .id), da forma que estava não puxava o id certo para editar realmente o ticket bug 4;
         description: values.description,
         responsible: values.responsible,
         type: values.type,
@@ -52,7 +52,7 @@ export function TicketForm({ onClose, ticketToEdit }) {
         type: values.type,
         status: "Aberto",
         image: null,
-        //status: 'Aberto' estava faltando, por isso não adicionava o novo ticket nos Aberto e nem em lugar nenhum, arrumando o bug 3 e 8;
+        //status: 'Aberto' estava faltando, por isso não adicionava o novo ticket na coluna Abertos e nem em lugar nenhum, arrumando o bug 3 e 8;
       };
       dispatch(addTicket(newTicket));
     }

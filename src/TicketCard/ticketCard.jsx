@@ -28,7 +28,7 @@ export function TicketCard({ ticket, onEdit }) {
       okType: 'danger', 
       cancelText: 'Cancelar', 
       onOk() {
-        dispatch(removeTicket({ id: ticket.id })); /* estava id: ticket.description */
+        dispatch(removeTicket({ id: ticket.id })); /* estava id: ticket.description bug 2 que excluía todos os cards menos o atual */
       },
     });
   };
